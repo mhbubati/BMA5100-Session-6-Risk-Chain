@@ -505,6 +505,21 @@
             .key-takeaway{padding:20px}
         }
         @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+        /* Bath Spa module identity and standard footer */
+        .module-identity{font-size:1.05rem;font-weight:800;letter-spacing:.02em;color:#ffe45c;margin-bottom:8px}
+        .activity-identity{display:inline-block;margin:0 auto 16px;padding:7px 14px;border:1px solid #ffe45c;border-radius:999px;background:#102f50;color:#fff;font-size:.95rem;font-weight:700}
+        .module-footer{margin:30px 0 10px;padding:24px 20px;background:#003366;color:#fff;text-align:center;border-top:5px solid #ffd84d;border-radius:18px;box-shadow:0 10px 28px rgba(0,0,0,.18);line-height:1.6}
+        .module-footer p{margin:7px 0}
+        .footer-university,.footer-tagline{color:#ffe45c;font-weight:800}
+        .footer-university{font-size:1.12rem}
+        .footer-module,.footer-contact{color:#fff;font-weight:600}
+        .footer-contact a{color:#ffe45c;font-weight:800;text-decoration:underline;text-underline-offset:3px}
+        .footer-contact a:hover,.footer-contact a:focus-visible{color:#fff;outline:3px solid #ffe45c;outline-offset:3px}
+        .footer-tagline{margin-top:16px!important}
+        @media(max-width:600px){.header-card{padding:22px 16px}.header-card h1{font-size:2rem}.module-footer{padding:20px 14px}.footer-contact{overflow-wrap:anywhere}.footer-separator{display:none}}
+        @media(prefers-reduced-motion:reduce){.header-card{animation:none!important}}
+    @media print{body{background:#fff!important;color:#172033!important}.bg-animation,#particle-canvas,#confetti-canvas,.game-header .button-group,.modal,.celebration-overlay,.debrief-actions{display:none!important}.debrief-panel{box-shadow:none;break-inside:avoid}.debrief-card textarea,#riskExitTicket{border:1px solid #64748b!important;min-height:70px}}
     </style>
 </head>
 <body>
@@ -526,7 +541,8 @@
                 <li>🔴 <strong>Cause</strong> — What triggers the risk</li>
                 <li>🟡 <strong>Impact</strong> — What happens as a result</li>
                 <li>🟢 <strong>Response</strong> — How to prevent or solve</li>
-                <li>👆 Tap cards in order: Cause → Impact → Response (any order works!)</li>
+                <li>👆 Select cards in the required sequence: <strong>Cause → Impact → Response</strong></li>
+                <li>🚫 The game will reject a card selected out of sequence</li>
                 <li>✨ Selected cards stay highlighted as you build your chain</li>
                 <li>✅ Complete all 5 chains to win</li>
                 <li>📝 Explain WHY they fit together</li>
@@ -547,9 +563,10 @@
     <div class="game-container">
         <!-- Header Card -->
         <div class="header-card">
+            <div class="module-identity">BMA5001 — Innovation Management</div>
+            <div class="activity-identity">Session 6 — Activity 3</div>
             <h1>🎲 Risk Dominoes</h1>
             <div class="subtitle">Connect Cause → Impact → Response</div>
-            <div class="university-name">🏫 Bath Spa University - London - Hackney Campus</div>
         </div>
 
         <!-- Legend -->
@@ -576,7 +593,7 @@
 
         <!-- Game Info -->
         <div class="game-info" style="text-align:center;margin:15px 0;padding:15px;background:rgba(30,41,59,0.8);border-radius:15px;font-size:1.15rem">
-            👆 Tap cards to build your chain • Selected cards stay highlighted
+            👆 Build each chain in order: Cause → Impact → Response • Selected cards stay highlighted
         </div>
 
         <!-- Dynamic Hint: Current Building Chain -->
@@ -615,7 +632,30 @@
                 <p>By connecting causes, impacts, and responses, you've practiced systematic risk analysis — a critical skill for strategic decision-making in any organisation.</p>
             </div>
         </div>
+
+        <section id="learningDebrief" class="debrief-panel" aria-labelledby="debriefTitle">
+            <h2 id="debriefTitle">🧭 From matching to managing risk</h2>
+            <p>Risk management is not just naming a problem. Strong managers estimate its likelihood and impact, decide who owns it, choose a proportionate response, and monitor whether that response works.</p>
+            <div class="debrief-grid">
+                <div class="debrief-card"><label for="riskPriority">1. Prioritise</label><p>Which of the five risks would you address first, and why? Consider likelihood, impact and urgency.</p><textarea id="riskPriority" placeholder="I would prioritise… because…"></textarea></div>
+                <div class="debrief-card"><label for="riskTradeoff">2. Evaluate a trade-off</label><p>Choose one response. What might it cost, and what new risk or limitation could it create?</p><textarea id="riskTradeoff" placeholder="The benefit is…; the trade-off is…"></textarea></div>
+                <div class="debrief-card"><label for="riskIndicator">3. Monitor</label><p>Name one measurable early-warning indicator and explain when a manager should act.</p><textarea id="riskIndicator" placeholder="Indicator…; trigger for action…"></textarea></div>
+                <div class="debrief-card"><label for="riskOwner">4. Make it operational</label><p>Who should own the response, and how would the team know it is effective?</p><textarea id="riskOwner" placeholder="Risk owner…; evidence of effectiveness…"></textarea></div>
+            </div>
+            <h3>✅ Exit ticket</h3>
+            <p>Complete this sentence: “A risk response is effective when…”</p>
+            <textarea id="riskExitTicket" style="width:100%;min-height:80px;padding:12px;border:2px solid #64748b;border-radius:8px;background:#fff;color:#172033;font:inherit" placeholder="A risk response is effective when…"></textarea>
+            <div class="debrief-actions"><button class="btn btn-info" type="button" onclick="copyRiskDebrief()">📋 Copy my reflections</button><button class="btn btn-primary" type="button" onclick="window.print()">🖨️ Print / save learning record</button></div>
+            <p id="debriefStatus" class="reflection-status" role="status" aria-live="polite"></p>
+        </section>
     </div>
+
+    <footer class="module-footer" aria-label="Module and university information">
+        <p class="footer-university">🏛️ Bath Spa University — Hackney</p>
+        <p class="footer-module">BMA5001 — Innovation Management</p>
+        <p class="footer-contact"><strong>Module Leader:</strong> Mohammed Hbubati <span class="footer-separator">—</span> 📧 <a href="mailto:m.hbubati@bathspa.ac.uk">m.hbubati@bathspa.ac.uk</a></p>
+        <p class="footer-tagline">🌱 Designed for Interactive &amp; Sustainable Learning</p>
+    </footer>
 
     <script>
         // ===== RISK CHAINS DATA =====
@@ -624,31 +664,31 @@
                 cause: "Supplier fails to deliver components on time",
                 impact: "Production is delayed by 3 weeks",
                 response: "Use dual suppliers + penalty clauses",
-                explanation: ""
+                explanation: "A single-source dependency can interrupt the whole operation. A three-week delay may affect launch dates, cash flow and customer commitments. Dual sourcing reduces dependency; penalty clauses clarify accountability, but should be paired with supplier relationship management and a contingency plan."
             },
             {
                 cause: "Bad PR on social media",
                 impact: "Customer trust declines",
                 response: "Transparent communication + rapid response team",
-                explanation: ""
+                explanation: "Negative online attention can spread quickly and reduce confidence before the organisation has verified the facts. A transparent, timely response helps protect trust; the team should acknowledge the issue, share verified updates and avoid making promises it cannot keep."
             },
             {
                 cause: "Unexpected software bug",
                 impact: "App crashes during launch",
                 response: "Beta testing + emergency patch team",
-                explanation: ""
+                explanation: "A defect that escapes testing can cause service failure at the moment users form their first impression. Beta testing reduces the chance of launch defects, while an emergency patch team limits recovery time. Neither guarantees a defect-free launch, so rollback and incident communication plans also matter."
             },
             {
                 cause: "Key employee leaves suddenly",
                 impact: "Project knowledge gap appears",
                 response: "Cross-training + documentation",
-                explanation: ""
+                explanation: "When critical knowledge sits with one person, their departure creates a single point of failure. Cross-training and documentation distribute knowledge and improve continuity; succession planning and access controls can strengthen the response further."
             },
             {
                 cause: "Currency exchange rate fluctuates",
                 impact: "International profits decrease",
                 response: "Hedging + diversify markets",
-                explanation: ""
+                explanation: "Exchange-rate movements can change the home-currency value of overseas revenue and costs, making margins less predictable. Hedging can reduce exposure for a defined period, while market diversification may reduce dependence on one currency or region. Hedging has costs and should follow a clear exposure policy."
             }
         ];
 
@@ -934,11 +974,14 @@
             chainDiv.innerHTML = `
                 <h3>✅ Chain ${chainsComplete} (Risk ${chainIndex+1})</h3>
                 <div class="chain-cards">
-                    <div class="chain-card cause">${chain.cause}</div>
-                    <div class="chain-card impact">${chain.impact}</div>
-                    <div class="chain-card response">${chain.response}</div>
+                    <div class="chain-card cause"><strong>CAUSE</strong><br>${chain.cause}</div>
+                    <div class="chain-card impact"><strong>IMPACT</strong><br>${chain.impact}</div>
+                    <div class="chain-card response"><strong>RESPONSE</strong><br>${chain.response}</div>
                 </div>
-                <textarea class="explanation-box" placeholder="Explain WHY these three cards fit together (e.g., 'This cause leads to this impact, and this response addresses it...')" onchange="saveExplanation(${chainIndex}, this.value)"></textarea>
+                <div class="model-rationale"><strong>🧠 Why this chain fits</strong><p>${chain.explanation}</p></div>
+                <label for="explanation-${chainIndex}" class="reflection-label">✍️ Your reasoning (use cause → consequence → response)</label>
+                <textarea id="explanation-${chainIndex}" class="explanation-box" placeholder="Explain the link. What assumption are you making, and what could make this response fail?" oninput="saveExplanation(${chainIndex}, this.value)"></textarea>
+                <p class="stretch-question"><strong>🔎 Stretch:</strong> What early-warning indicator would tell a manager this risk is increasing?</p>
             `;
             
             container.appendChild(chainDiv);
@@ -959,7 +1002,17 @@
             const card = cards.find(c => c.id === cardId);
             if (!card || card.matched) return;
             
-            // Case 1: No cards in current chain -> start new chain
+            // Enforce the learning sequence: Cause -> Impact -> Response.
+            // A chain must always begin with a Cause, then add Impact, then Response.
+            const expectedType = ['cause', 'impact', 'response'][currentChain.length];
+            if (currentChain.length === 0 && card.type !== 'cause') {
+                showWrongMessage('Start with a CAUSE card, then select IMPACT, then RESPONSE.');
+                showFeedback('The correct sequence is Cause → Impact → Response.', 'error');
+                playSound('wrong');
+                return;
+            }
+
+            // Case 1: No cards in current chain -> start with a Cause
             if (currentChain.length === 0) {
                 currentChain = [card];
                 renderCards();
@@ -1000,6 +1053,20 @@
                 return;
             }
             
+            // Reject valid card types chosen in the wrong sequence.
+            if (card.type !== expectedType) {
+                const nextLabel = expectedType.toUpperCase();
+                showWrongMessage(`Select ${nextLabel} next. Follow Cause → Impact → Response.`);
+                showFeedback(`Not yet — the next card must be ${nextLabel}.`, 'error');
+                playSound('wrong');
+                const element = document.querySelector(`[data-id="${cardId}"]`);
+                if (element) {
+                    element.classList.add('wrong-pair');
+                    setTimeout(() => element.classList.remove('wrong-pair'), 800);
+                }
+                return;
+            }
+
             // Check if type already exists in chain
             if (currentChain.some(c => c.type === card.type)) {
                 showWrongMessage(`❌ You already have a ${card.type} card in this chain!`);
@@ -1150,6 +1217,14 @@
                 }
             });
         });
-    </script>
+    
+        function copyRiskDebrief(){
+            const fields=[['Prioritise', 'riskPriority'],['Trade-off','riskTradeoff'],['Early-warning indicator','riskIndicator'],['Ownership and evidence','riskOwner'],['Exit ticket','riskExitTicket']];
+            const output=fields.map(([label,id])=>label+':\n'+(document.getElementById(id)?.value.trim()||'(not completed)')).join('\n\n');
+            const done=()=>{document.getElementById('debriefStatus').textContent='Your learning reflections are ready to paste into your notes.';};
+            if(navigator.clipboard && window.isSecureContext){navigator.clipboard.writeText(output).then(done).catch(()=>fallbackCopy(output,done));}else{fallbackCopy(output,done);}
+        }
+        function fallbackCopy(text,done){const area=document.createElement('textarea');area.value=text;area.style.position='fixed';area.style.opacity='0';document.body.appendChild(area);area.select();try{document.execCommand('copy');done();}catch(e){document.getElementById('debriefStatus').textContent='Copy was not available. Please select and copy your reflections manually.';}area.remove();}
+</script>
 </body>
 </html>
